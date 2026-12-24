@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sprint Monitor"
+  short_description: "Track sprint outcomes, benchmarks and carryover"
+  default_prompt: "Use $sprint-monitor to plan the next sprint and verify its outcomes."
