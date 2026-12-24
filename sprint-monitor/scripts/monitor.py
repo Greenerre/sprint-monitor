@@ -87,7 +87,7 @@ def validate(data):
 
 
 def cell(value):
-    return str(value or "-").replace("|", "&#124;").replace("\n", " ")
+    return str(value or "—").replace("|", "&#124;").replace("\n", " ")
 
 
 def views(data):
@@ -95,7 +95,7 @@ def views(data):
     board = ["# Production dashboard", "", "Sprint | State | Verified at close", "---|---|---"]
     for sid, sprint in sprints.items():
         ids = sprint["committed"]
-        score = "-"
+        score = "—"
         if sprint["state"] == "closed":
             count = sum(sprint["results"][k]["verdict"] == "passed" for k in ids)
             score = f"{count}/{len(ids)}" if ids else "N/A"
@@ -111,7 +111,7 @@ def views(data):
         dates = []
         for prefix, label in (("planned_", "Plan"), ("", "Actual")):
             a, b = item.get(prefix+"start"), item.get(prefix+"end")
-            dates.append(f"{a}  {b}" if b else a or "Unknown")
+            dates.append(f"{a} → {b}" if b else a or "Unknown")
             if a:
                 title = re.sub(r"[^\w .-]", " ", item["title"])[:60]
                 span = f"{a}, {b}" if b and b != a else f"milestone, {a}, 0d"
